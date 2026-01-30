@@ -1,0 +1,26 @@
+{
+    "name": "sunfoxcz/redfish-client",
+    "description": "PHP client for IPMI/Redfish API communication",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Tomáš Jacík",
+            "email": "tomas.jacik@sunfox.cz",
+            "homepage": "https://sunfox.cz"
+        }
+    ],
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^7.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sunfox\\RedfishClient\\": "src/"
+        }
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^4.0",
+        "phpstan/phpstan": "^2.1"
+    }
+}
