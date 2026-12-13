@@ -1,0 +1,44 @@
+{
+    "@odata.id": "/redfish/v1/Chassis/1/Power",
+    "PowerControl": [
+        {
+            "MemberId": "0",
+            "Name": "System Power Control",
+            "PowerConsumedWatts": 0,
+            "PowerMetrics": {
+                "IntervalInMin": 5,
+                "MinConsumedWatts": 0,
+                "MaxConsumedWatts": 0,
+                "AverageConsumedWatts": 0
+            },
+            "RelatedItem": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/2"
+                }
+            ],
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    ],
+    "PowerSupplies": [
+        {
+            "MemberId": "0",
+            "Name": "Power Supply Bay 1",
+            "Status": {
+                "State": "Absent"
+            }
+        },
+        {
+            "MemberId": "1",
+            "Name": "Power Supply Bay 2",
+            "Status": {
+                "State": "Absent"
+            }
+        }
+    ]
+}

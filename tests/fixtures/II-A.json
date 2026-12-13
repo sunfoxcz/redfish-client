@@ -1,0 +1,54 @@
+{
+    "@odata.id": "/redfish/v1/Chassis/1/Power",
+    "PowerControl": [
+        {
+            "MemberId": "0",
+            "Name": "System Power Control",
+            "PowerConsumedWatts": 169,
+            "PowerMetrics": {
+                "IntervalInMin": 5,
+                "MinConsumedWatts": 162,
+                "MaxConsumedWatts": 163,
+                "AverageConsumedWatts": 162
+            },
+            "RelatedItem": [
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/1"
+                },
+                {
+                    "@odata.id": "/redfish/v1/Systems/1/Processors/2"
+                }
+            ],
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            }
+        }
+    ],
+    "PowerSupplies": [
+        {
+            "MemberId": "0",
+            "Name": "Power Supply Bay 1",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "PowerInputWatts": 119,
+            "PowerOutputWatts": 89,
+            "Model": "PWS-2K22A-1R",
+            "SerialNumber": "PSU-3"
+        },
+        {
+            "MemberId": "1",
+            "Name": "Power Supply Bay 2",
+            "Status": {
+                "State": "Enabled",
+                "Health": "OK"
+            },
+            "PowerInputWatts": 159,
+            "PowerOutputWatts": 128,
+            "Model": "PWS-2K22A-1R",
+            "SerialNumber": "PSU-4"
+        }
+    ]
+}
