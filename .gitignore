@@ -1,3 +1,4 @@
 /.claude/
 /vendor/
+/.env
 composer.lock

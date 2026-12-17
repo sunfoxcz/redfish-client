@@ -12,24 +12,31 @@
     ],
     "require": {
         "php": "^8.4",
+        "guzzlehttp/guzzle": "^7.0 || ^8.0",
+        "guzzlehttp/psr7": "^2.7 || ^3.0",
+        "nette/command-line": "^2.0",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
-        "psr/http-message": "^1.1 || ^2.0"
+        "psr/http-message": "^1.1 || ^2.0",
+        "symfony/dotenv": "^7.4 || ^8.0"
     },
     "autoload": {
         "psr-4": {
             "Sunfox\\RedfishClient\\": "src/"
         }
     },
+    "bin": [
+        "bin/redfish-client"
+    ],
     "require-dev": {
         "squizlabs/php_codesniffer": "^4.0",
-        "phpstan/phpstan": "^2.1",
-        "guzzlehttp/psr7": "^2.7"
+        "phpstan/phpstan": "^2.1"
     },
     "scripts": {
         "test": [
             "@php tests/discovery.php",
-            "@php tests/power-report.php"
+            "@php tests/power-report.php",
+            "@php tests/console.php"
         ]
     }
 }

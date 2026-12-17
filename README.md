@@ -9,8 +9,50 @@ requests through a PSR-18 client and creates requests with a PSR-17 factory.
 composer require sunfoxcz/redfish-client
 ```
 
-Supply the HTTP implementation from your application. For example, an application that
-already uses Guzzle 7 can use its PSR-18 client and the PSR-17 factory from guzzlehttp/psr7.
+## Command line
+
+Run `vendor/bin/redfish-client` for help. In a source checkout, use `bin/redfish-client`
+after `composer install`. Help and `--version` work offline.
+
+Export the following variables or put them in a trusted, private `.env` file in the
+directory where you run the command. Exported values take precedence. Use a read-only
+account and the HTTPS origin of the BMC, without a path.
+
+```dotenv
+REDFISH_URL=https://bmc.example.org
+REDFISH_USERNAME=reader
+REDFISH_PASSWORD='replace-me'
+```
+
+```sh
+vendor/bin/redfish-client systems
+vendor/bin/redfish-client chassis
+vendor/bin/redfish-client managers
+vendor/bin/redfish-client drives
+vendor/bin/redfish-client power
+vendor/bin/redfish-client thermal
+vendor/bin/redfish-client get
+vendor/bin/redfish-client get /redfish/v1/Systems
+```
+
+`get` prints the decoded resource as JSON. It defaults to the service root. Follow
+the advertised `@odata.id` links to inspect individual resources. The output can
+contain sensitive inventory data. Tables use `-` for missing values.
+
+The CLI verifies TLS certificates and does not follow redirects. For a private CA,
+you can supply a PEM bundle to PHP for a single run.
+
+```sh
+php -d curl.cainfo=/path/to/ca.pem -d openssl.cafile=/path/to/ca.pem vendor/bin/redfish-client systems
+```
+
+Use `--no-color` for plain output. Exit codes are 0 for success, 1 for a runtime
+failure or incomplete inventory, and 2 for invalid arguments. On partial reads,
+available rows go to stdout and warnings go to stderr.
+
+## PHP usage
+
+The CLI uses Guzzle. In your application, supply any PSR-18 client and PSR-17 request factory.
 
 ```php
 use Sunfox\RedfishClient\Client;
